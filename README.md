@@ -66,3 +66,31 @@ Interactive balance inquiry. Accepts an account number from SYSIN and displays t
 
 ### ACCTOPEN.CBL
 Account opening utility. Accepts a full account record from SYSIN, validates that the account number does not already exist, and writes the new record to the master file.
+
+### ACCTVAL.CBL
+Account number validation utility. Accepts an account number from SYSIN and checks that each character is numeric.
+
+> **⚠️ Warning:** `ACCTVAL.CBL` does **not** use `ACCOUNT.CPY`. It declares its own `WS-ACCOUNT-NO PIC 9(10)` in working storage. If the account number field width changes in `ACCOUNT.CPY`, `ACCTVAL.CBL` must be updated **manually**.
+
+## Field width cross-references
+
+The following external files depend on field widths defined in this repo's copybooks:
+
+| Field | PIC Clause | Dependent file | Repo |
+|---|---|---|---|
+| `ACCOUNT-NUMBER` | `PIC 9(10)` | `AccountCobolAdapter.java` | `banking-java-gateway` |
+| `ACCOUNT-NUMBER` | `PIC 9(10)` | `AccountTransaction.java` `@Size(min=10, max=10)` | `banking-java-gateway` |
+| `ACCOUNT-NUMBER` | `PIC 9(10)` | `openapi.yaml` `maxLength: 10` | `banking-java-gateway` |
+| `ACCOUNT-NUMBER` | `PIC 9(10)` | `application.yml` `number-length: 10` | `banking-java-gateway` |
+| `ACCOUNT-NUMBER` | `PIC 9(10)` | `AccountTransactionEvent.avsc` `accountNumber` | `banking-kafka-schemas` |
+| `ACCOUNT-NUMBER` | `PIC 9(10)` | `accountSchemas.ts` `.length(10)` | `banking-web-ui` |
+| `ACCOUNT-NUMBER` | `PIC 9(10)` | `accountUtils.ts` `ACCOUNT_NUMBER_LENGTH = 10` | `banking-web-ui` |
+| `ACCOUNT-NUMBER` | `PIC 9(10)` | `account.py` `len(v) != 10` | `banking-notifications-service` |
+| `ACCOUNT-NUMBER` | `PIC 9(10)` | `account_utils.py` `ACCOUNT_NUMBER_LENGTH = 10` | `banking-notifications-service` |
+| `ACCOUNT-NUMBER` | `PIC 9(10)` | `variables.tf` `account_number_length = 10` | `banking-infrastructure` |
+| `ACCOUNT-NUMBER` | `PIC 9(10)` | `V1__init_schema.sql` `CHAR(10)` | `banking-infrastructure` |
+| `ACCOUNT-NUMBER` | `PIC 9(10)` | `ACCTVAL.CBL` `PIC 9(10)` (hardcoded) | `legacy-accounts-cobol` |
+| `ACCOUNT-BALANCE` | `PIC S9(11)V99` | `AccountCobolAdapter.java` | `banking-java-gateway` |
+| `ACCOUNT-HOLDER-NAME` | `PIC X(40)` | `AccountCobolAdapter.java` | `banking-java-gateway` |
+| `TRANSACTION-ID` | `PIC 9(12)` | `AccountCobolAdapter.java` | `banking-java-gateway` |
+| `TRANSACTION-AMOUNT` | `PIC S9(9)V99` | `AccountCobolAdapter.java` | `banking-java-gateway` |
